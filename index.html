@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequência 48h — Jaqueline Goes de Jesus</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600;700&family=Manrope:wght@400;500;700&display=swap');
+
+  :root{
+    --bg: #FFF1F6;
+    --panel: #FFFFFF;
+    --panel-2: #FFE6EF;
+    --line: #F6C4D8;
+    --rose: #C2255C;
+    --rose-soft: #FBD8E6;
+    --pink: #FF8FC0;
+    --pink-dim: #FFE0EF;
+    --amber: #B5790A;
+    --amber-dim: #FBE7C2;
+    --purple: #6D4AC4;
+    --purple-dim: #ECE5FB;
+    --blue: #2464C7;
+    --blue-dim: #DCE7FC;
+    --ink: #3B0F22;
+    --ink-dim: #8C5C71;
+    --red: #C22B3E;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(194,37,92,0.06), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(255,143,192,0.10), transparent 40%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    min-height:100vh;
+    padding:32px 20px 60px;
+  }
+  .wrap{max-width:1040px; margin:0 auto;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--rose);
+    margin:0 0 10px;
+  }
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(28px,4.5vw,44px);
+    line-height:1.05;
+    margin:0 0 14px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  h1 span{color:var(--rose);}
+  .intro{
+    color:var(--ink-dim);
+    font-size:15.5px;
+    line-height:1.65;
+    max-width:640px;
+    margin:0 0 36px;
+  }
+  .intro b{color:var(--ink); font-weight:700;}
+
+  .grid{
+    display:grid;
+    grid-template-columns: 300px 1fr;
+    gap:28px;
+    align-items:start;
+  }
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- CAIXA DE BONECA (doll box) ---------- */
+  .box{
+    background:linear-gradient(180deg, var(--pink) 0%, var(--pink) 58px, var(--panel) 58px);
+    border:3px solid var(--rose);
+    border-radius:14px;
+    overflow:hidden;
+    position:relative;
+    box-shadow: 0 0 0 6px rgba(255,143,192,0.14);
+  }
+  .box-top{
+    height:58px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 14px;
+    text-align:center;
+  }
+  .box-top .brand{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:#5C0A2E;
+    letter-spacing:0.02em;
+  }
+  .blister{
+    background:var(--panel-2);
+    margin:14px;
+    border-radius:120px 120px 10px 10px;
+    padding:18px 14px 14px;
+    border:1px dashed var(--line);
+  }
+  .box-name{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:19px;
+    font-weight:700;
+    text-align:center;
+    margin:14px 0 2px;
+    color:var(--ink);
+  }
+  .box-role{
+    text-align:center;
+    font-size:12px;
+    color:var(--amber);
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.05em;
+    margin:0 0 14px;
+  }
+  .box-facts{
+    list-style:none;
+    margin:0 14px 16px;
+    padding:12px;
+    background:var(--panel-2);
+    border-radius:10px;
+    font-size:12.5px;
+    color:var(--ink-dim);
+    line-height:1.65;
+  }
+  .box-facts li{margin-bottom:6px;}
+  .box-facts li:last-child{margin-bottom:0;}
+  .box-facts b{color:var(--rose); font-weight:700;}
+  .edition{
+    text-align:center;
+    font-size:10.5px;
+    color:var(--ink-dim);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:0 14px 16px;
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  /* ---------- GAME PANEL ---------- */
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 24px 26px;
+  }
+  .panel-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .panel-head h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:19px;
+    margin:0;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .stats{
+    display:flex;
+    gap:10px;
+  }
+  .stat{
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:6px 12px;
+    text-align:center;
+    min-width:76px;
+  }
+  .stat .n{
+    font-family:'JetBrains Mono', monospace;
+    font-size:18px;
+    font-weight:700;
+    color:var(--rose);
+  }
+  .stat .l{
+    font-size:10px;
+    color:var(--ink-dim);
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+  }
+
+  .instructions{
+    color:var(--ink-dim);
+    font-size:13.5px;
+    line-height:1.6;
+    margin:8px 0 18px;
+  }
+
+  .sequence-track{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    min-height:44px;
+    padding:12px;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    margin-bottom:18px;
+  }
+  .seq-chip{
+    width:32px;
+    height:32px;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:14px;
+    opacity:0.35;
+    border:1px solid var(--line);
+    background:var(--panel);
+  }
+  .seq-chip.lit{opacity:1;}
+  .seq-chip.blank{
+    opacity:1;
+    background:var(--panel);
+    border:1.5px dashed var(--line);
+    color:var(--ink-dim);
+  }
+  .seq-chip.base-A{background:var(--pink-dim); color:#8A0F4C; border-color:var(--pink);}
+  .seq-chip.base-U{background:var(--blue-dim); color:#123B7A; border-color:var(--blue);}
+  .seq-chip.base-G{background:var(--amber-dim); color:#6B4703; border-color:var(--amber);}
+  .seq-chip.base-C{background:var(--purple-dim); color:#3B2578; border-color:var(--purple);}
+
+  .message{
+    min-height:22px;
+    font-size:13.5px;
+    font-family:'JetBrains Mono', monospace;
+    margin-bottom:16px;
+  }
+  .message.ok{color:var(--rose);}
+  .message.err{color:var(--red);}
+  .message.info{color:var(--ink-dim);}
+
+  .bases{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-bottom:20px;
+  }
+  .base-btn{
+    height:84px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:var(--panel-2);
+    color:var(--ink);
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:26px;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    transition:transform 0.08s ease, filter 0.15s ease;
+  }
+  .base-btn .full{
+    font-family:'Manrope', sans-serif;
+    font-weight:500;
+    font-size:10.5px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    opacity:0.75;
+  }
+  .base-btn:active{transform:scale(0.96);}
+  .base-btn:disabled{cursor:default;}
+  .base-btn.A{border-color:var(--pink);}
+  .base-btn.U{border-color:var(--blue);}
+  .base-btn.G{border-color:var(--amber);}
+  .base-btn.C{border-color:var(--purple);}
+  .base-btn.flash-A{background:var(--pink); color:#5C0A2E;}
+  .base-btn.flash-U{background:var(--blue); color:#FFFFFF;}
+  .base-btn.flash-G{background:var(--amber); color:#FFFFFF;}
+  .base-btn.flash-C{background:var(--purple); color:#FFFFFF;}
+
+  .controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .main-btn{
+    font-family:'Manrope', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    padding:11px 20px;
+    border-radius:9px;
+    border:1px solid var(--rose);
+    background:transparent;
+    color:var(--rose);
+    cursor:pointer;
+  }
+  .main-btn:hover{background:var(--rose-soft);}
+  .main-btn:disabled{opacity:0.4; cursor:default;}
+
+  .win-note{
+    margin-top:18px;
+    padding:14px 16px;
+    background:var(--rose-soft);
+    border:1px solid var(--rose);
+    border-radius:10px;
+    font-size:13px;
+    color:#6B1036;
+    line-height:1.6;
+    display:none;
+  }
+  .win-note.show{display:block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Jogo educativo · Biografias da ciência brasileira</p>
+  <h1>Sequência de <span>48 horas</span></h1>
+  <p class="intro">
+    Em fevereiro de 2020, a biomédica baiana <b>Jaqueline Goes de Jesus</b> coordenou a equipe que
+    sequenciou o genoma do SARS-CoV-2 apenas 48 horas após a confirmação do primeiro caso de
+    COVID-19 no Brasil. Reconstrua a sequência de nucleotídeos do RNA viral na ordem certa —
+    se errar, a sequenciadora reinicia do zero.
+  </p>
+
+  <div class="grid">
+
+    <div class="box">
+      <div class="box-top"><span class="brand">Coleção Mentes da Ciência</span></div>
+      <div class="blister">
+        <svg viewBox="0 0 200 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="248" rx="60" ry="8" fill="#F3C8DC"/>
+          <rect x="70" y="150" width="60" height="90" rx="14" fill="#F4F6F6"/>
+          <rect x="70" y="150" width="60" height="90" rx="14" fill="none" stroke="#C9CDCE" stroke-width="1.5"/>
+          <rect x="76" y="158" width="48" height="10" rx="3" fill="#C2255C"/>
+          <rect x="60" y="152" width="16" height="60" rx="8" fill="#F4F6F6"/>
+          <rect x="124" y="152" width="16" height="60" rx="8" fill="#F4F6F6"/>
+          <circle cx="100" cy="98" r="42" fill="#C98A5E"/>
+          <path d="M60 90 Q58 40 100 38 Q142 40 140 90 Q140 60 100 58 Q60 60 60 90 Z" fill="#2B1710"/>
+          <path d="M58 88 Q56 130 66 150 Q60 118 66 96 Z" fill="#2B1710"/>
+          <path d="M142 88 Q144 130 134 150 Q140 118 134 96 Z" fill="#2B1710"/>
+          <circle cx="86" cy="100" r="4" fill="#20110A"/>
+          <circle cx="114" cy="100" r="4" fill="#20110A"/>
+          <path d="M84 118 Q100 128 116 118" stroke="#5C3420" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M62 78 Q100 60 138 78" stroke="#FDFEFE" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <circle cx="70" cy="82" r="11" fill="none" stroke="#3B3B3B" stroke-width="3"/>
+          <circle cx="130" cy="82" r="11" fill="none" stroke="#3B3B3B" stroke-width="3"/>
+          <line x1="81" y1="82" x2="119" y2="82" stroke="#3B3B3B" stroke-width="3"/>
+          <rect x="90" y="182" width="8" height="26" rx="3" fill="#C2255C" opacity="0.85"/>
+          <rect x="102" y="182" width="8" height="18" rx="3" fill="#6D4AC4" opacity="0.85"/>
+          <rect x="79" y="182" width="8" height="14" rx="3" fill="#B5790A" opacity="0.85"/>
+        </svg>
+      </div>
+      <p class="box-name">Jaqueline Goes</p>
+      <p class="box-role">Bonequinha cientista · biomédica</p>
+      <ul class="box-facts">
+        <li><b>Nascimento:</b> Salvador, 1989</li>
+        <li><b>Formação:</b> doutora em patologia humana</li>
+        <li><b>Feito:</b> sequenciou o genoma do SARS-CoV-2 em 48h após o 1º caso de COVID-19 no Brasil</li>
+      </ul>
+      <p class="edition">Edição especial · sequenciamento 2020</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Reconstrua o RNA viral</h2>
+        <div class="stats">
+          <div class="stat"><div class="n" id="level-n">1</div><div class="l">Nível</div></div>
+          <div class="stat"><div class="n" id="best-n">0</div><div class="l">Recorde</div></div>
+        </div>
+      </div>
+      <p class="instructions">
+        Observe a sequência de bases acender em ordem. Na sua vez, as letras somem do quadro
+        e você repete de memória clicando nos botões A · U · G · C — cada acerto revela a letra
+        de novo. Cada nível acrescenta uma base. Um erro reinicia a sequenciadora do nível 1.
+      </p>
+
+      <div class="sequence-track" id="track"></div>
+      <p class="message info" id="message">Clique em "Iniciar sequenciamento" para começar.</p>
+
+      <div class="bases">
+        <button class="base-btn A" data-base="A" disabled>A<span class="full">Adenina</span></button>
+        <button class="base-btn U" data-base="U" disabled>U<span class="full">Uracila</span></button>
+        <button class="base-btn G" data-base="G" disabled>G<span class="full">Guanina</span></button>
+        <button class="base-btn C" data-base="C" disabled>C<span class="full">Citosina</span></button>
+      </div>
+
+      <div class="controls">
+        <button class="main-btn" id="start-btn">Iniciar sequenciamento</button>
+      </div>
+
+      <div class="win-note" id="win-note">
+        Sequência completa! Foi mais ou menos assim, em escala muito menor, que a equipe de
+        Jaqueline Goes de Jesus reconstruiu as cerca de 30 mil bases do genoma do SARS-CoV-2 —
+        só que em 48 horas, com o vírus inteiro, não umas poucas letrinhas.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  const BASES = ['A','U','G','C'];
+  const WIN_LENGTH = 6;
+  const FLASH_MS = 550;
+  const GAP_MS = 220;
+
+  let sequence = [];
+  let playerIndex = 0;
+  let level = 1;
+  let best = 0;
+  let accepting = false;
+
+  const trackEl = document.getElementById('track');
+  const messageEl = document.getElementById('message');
+  const levelEl = document.getElementById('level-n');
+  const bestEl = document.getElementById('best-n');
+  const startBtn = document.getElementById('start-btn');
+  const winNote = document.getElementById('win-note');
+  const baseButtons = Array.from(document.querySelectorAll('.base-btn'));
+
+  function setMessage(text, kind){
+    messageEl.textContent = text;
+    messageEl.className = 'message ' + (kind || 'info');
+  }
+
+  function setButtonsEnabled(enabled){
+    baseButtons.forEach(b => b.disabled = !enabled);
+  }
+
+  function renderTrack(){
+    trackEl.innerHTML = '';
+    for(let i = 0; i < sequence.length; i++){
+      const chip = document.createElement('div');
+      chip.className = 'seq-chip base-' + sequence[i];
+      chip.textContent = sequence[i];
+      trackEl.appendChild(chip);
+    }
+  }
+
+  function renderBlankTrack(){
+    trackEl.innerHTML = '';
+    for(let i = 0; i < sequence.length; i++){
+      const chip = document.createElement('div');
+      chip.className = 'seq-chip blank';
+      chip.textContent = '';
+      trackEl.appendChild(chip);
+    }
+  }
+
+  function revealChip(index, base){
+    const chips = trackEl.querySelectorAll('.seq-chip');
+    const chip = chips[index];
+    if(!chip) return;
+    chip.textContent = base;
+    chip.className = 'seq-chip base-' + base + ' lit';
+  }
+
+  function litUpTo(count){
+    const chips = trackEl.querySelectorAll('.seq-chip');
+    chips.forEach((c, i) => {
+      if(i < count) c.classList.add('lit');
+      else c.classList.remove('lit');
+    });
+  }
+
+  function sleep(ms){
+    return new Promise(res => setTimeout(res, ms));
+  }
+
+  async function playSequence(){
+    accepting = false;
+    setButtonsEnabled(false);
+    renderTrack();
+    setMessage('Observando a sequência...', 'info');
+    await sleep(400);
+    for(let i = 0; i < sequence.length; i++){
+      const base = sequence[i];
+      const btn = baseButtons.find(b => b.dataset.base === base);
+      btn.classList.add('flash-' + base);
+      litUpTo(i + 1);
+      await sleep(FLASH_MS);
+      btn.classList.remove('flash-' + base);
+      await sleep(GAP_MS);
+    }
+    renderBlankTrack();
+    playerIndex = 0;
+    accepting = true;
+    setButtonsEnabled(true);
+    setMessage('Sua vez: reproduza a sequência de memória.', 'info');
+  }
+
+  function nextLevel(){
+    sequence.push(BASES[Math.floor(Math.random() * BASES.length)]);
+    level = sequence.length;
+    levelEl.textContent = level;
+    winNote.classList.remove('show');
+    playSequence();
+  }
+
+  function resetGame(showFail){
+    if(level - 1 > best){
+      best = level - 1;
+      bestEl.textContent = best;
+    }
+    sequence = [];
+    playerIndex = 0;
+    level = 1;
+    levelEl.textContent = level;
+    accepting = false;
+    setButtonsEnabled(false);
+    trackEl.innerHTML = '';
+    winNote.classList.remove('show');
+    if(showFail){
+      setMessage('Sequência incorreta! A sequenciadora reiniciou. Clique em "Tentar novamente".', 'err');
+    } else {
+      setMessage('Clique em "Iniciar sequenciamento" para começar.', 'info');
+    }
+    startBtn.textContent = showFail ? 'Tentar novamente' : 'Iniciar sequenciamento';
+    startBtn.disabled = false;
+  }
+
+  function handleBaseClick(base){
+    if(!accepting) return;
+    if(base === sequence[playerIndex]){
+      revealChip(playerIndex, base);
+      playerIndex++;
+      if(playerIndex === sequence.length){
+        accepting = false;
+        setButtonsEnabled(false);
+        if(sequence.length >= WIN_LENGTH){
+          if(level > best){ best = level; bestEl.textContent = best; }
+          setMessage('Genoma reconstruído com sucesso!', 'ok');
+          winNote.classList.add('show');
+          startBtn.textContent = 'Jogar novamente';
+          startBtn.disabled = false;
+          sequence = [];
+          level = 1;
+        } else {
+          setMessage('Correto! Preparando o próximo nucleotídeo...', 'ok');
+          setTimeout(nextLevel, 900);
+        }
+      }
+    } else {
+      accepting = false;
+      setButtonsEnabled(false);
+      resetGame(true);
+    }
+  }
+
+  baseButtons.forEach(btn => {
+    btn.addEventListener('click', () => handleBaseClick(btn.dataset.base));
+  });
+
+  startBtn.addEventListener('click', () => {
+    startBtn.disabled = true;
+    winNote.classList.remove('show');
+    sequence = [];
+    level = 1;
+    levelEl.textContent = level;
+    nextLevel();
+  });
+})();
+</script>
+
+</body>
+</html>
